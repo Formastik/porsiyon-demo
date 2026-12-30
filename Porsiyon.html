@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="author" content="Kaan Erkantar">
+<title>Porsiyon · Mutfak hazırlık planı</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#18263b; --dim:#55677e; --soft:#65768d; --line:#dee5ee; --edge:#cdd7e3;
+  --blue:#165fe3; --blue2:#0e51d1; --tint:#eef5ff; --aqua:#18b6a2;
+  --red:#ae2738; --green:#087969; --ground:#f5f7fb; --r:14px;
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  line-height:1.48; font-size:100%; font-weight:400; color:var(--ink); background:var(--ground);
+  font-synthesis:none; -webkit-text-size-adjust:100%; font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body,h1,h2,h3,p,fieldset,legend,figure,dl,dt,dd{margin:0;padding:0}
+body{min-width:0}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit;min-width:0}
+button,select,.choice{cursor:pointer}
+button{background:none;padding:0;border:0;font-weight:600;touch-action:manipulation}
+button,input,select{outline-offset:3px}
+button:focus-visible,select:focus-visible,input:focus-visible,.choice input:focus-visible+span,[tabindex="0"]:focus-visible{outline:3px solid #528bfc;outline-offset:3px}
+button:disabled{cursor:default;opacity:.46}
+button:hover:not(:disabled){color:var(--blue2)}
+button:active:not(:disabled){transform:translateY(1px)}
+input{width:100%;background:transparent}
+fieldset{min-width:0;border:0}
+svg{display:block}
+.i{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.visually{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1104px,calc(100% - 72px));margin-inline:auto}
+.line,.pack,.btn,.navbtn,.brand,.demo,.meta,.tinybtn,.tabs,.entry,.choice span,.pick,.step,.unitfield,.tag,.swatch-label{display:flex;align-items:center}
+.line{justify-content:space-between;gap:14px}
+.pack{gap:8px}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar{min-height:68px;display:flex;align-items:center;gap:clamp(24px,4vw,60px)}
+.brand{gap:10px;color:#12223b;font-size:1.375rem;font-weight:735;letter-spacing:-.045em;line-height:1.1}
+.emblem{height:39px;width:39px}
+.wordmark{display:grid;gap:3px}
+.byline{display:block;font-size:.78125rem;line-height:1.15;font-weight:500;letter-spacing:.006em;color:var(--dim);white-space:nowrap}
+nav{display:flex;align-self:stretch;gap:26px}
+.navbtn{position:relative;gap:8px;color:var(--dim);font-size:.9375rem;white-space:nowrap;padding-inline:3px}
+.navbtn .i{width:19px;height:19px}
+.navbtn[aria-current=page]{color:var(--blue)}
+.navbtn[aria-current=page]::after{content:"";height:3px;border-radius:3px 3px 0 0;background:var(--blue);position:absolute;bottom:-1px;left:0;right:0}
+.bar-end{margin-left:auto;gap:20px}
+.demo{background:#fff6df;border:1px solid #f5e4b7;border-radius:6px;padding:4px 9px;gap:6px;color:#875209;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.demo .i{width:16px;height:16px}
+.tinybtn{color:var(--dim);gap:7px;min-height:40px;font-size:.875rem}
+.tinybtn .i{width:18px;height:18px}
+.divider{width:1px;height:22px;background:var(--line)}
+main{padding-top:30px;padding-bottom:24px}
+.head{margin-bottom:22px}
+h1{font-size:1.875rem;font-weight:690;letter-spacing:-.035em;line-height:1.22}
+.sub{color:var(--dim);font-size:.9375rem;margin-top:6px}
+h2{font-size:1.15625rem;font-weight:660;line-height:1.35;letter-spacing:-.022em}
+h3{font-size:1rem;line-height:1.4;font-weight:650;letter-spacing:-.01em}
+.btn{justify-content:center;gap:8px;border-radius:8px;min-height:42px;padding:9px 15px;line-height:1.32;color:#31445f;background:#fff;border:1px solid var(--edge);box-shadow:0 1px 2px #19375f08;font-size:.90625rem}
+.btn .i{width:18px;height:18px}
+.btn:hover:not(:disabled){background:#f7faff;border-color:#a2bdef}
+.primary,.primary:hover:not(:disabled){color:white;background:var(--blue);border-color:#125be0}
+.primary:hover:not(:disabled){background:var(--blue2);border-color:var(--blue2)}
+.btn.wide{width:100%;min-height:48px;font-size:1rem}
+.btn.wide .i{width:20px;height:20px}
+.cards{display:grid;grid-template-columns: .91fr 1.09fr;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 2px 4px #16396a04,0 1px 2px #192f5204;min-width:0;padding:24px 26px}
+.formcard,.result{display:flex;flex-direction:column}
+.fields{display:grid;gap:18px;margin-top:21px}
+.field-title{display:block;color:#31415a;font-size:.90625rem;font-weight:600;line-height:1.35;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice{position:relative;min-width:0}
+.choice input{position:absolute;opacity:0;height:100%;width:100%;margin:0;inset:0;cursor:pointer}
+.choice span{gap:8px;border:1px solid var(--edge);color:#44546b;font-weight:550;font-size:.9375rem;justify-content:center;height:48px;border-radius:8px}
+.choice:hover span,.pick:hover select,.step:hover,.unitfield:hover{border-color:#91a7c3}
+.choice input:checked+span{color:var(--blue2);font-weight:640;background:var(--tint);border-color:#3276ec;box-shadow:inset 0 0 0 .5px #3276ec}
+.pick,.step,.unitfield{position:relative;width:100%;height:48px;border-radius:8px;background:#fff}
+.pick select{background:transparent;appearance:none;-webkit-appearance:none;width:100%;height:100%;border:1px solid var(--edge);border-radius:inherit;font-weight:500;padding:0 42px 0 45px;line-height:1.25;text-overflow:ellipsis}
+.pick .i{pointer-events:none;position:absolute;color:var(--dim);left:14px}
+.pick .down{left:auto;right:14px;width:18px}
+.step,.unitfield{border:1px solid var(--edge)}
+.step button{width:50px;height:100%;display:grid;place-items:center;flex:none;font-size:1.2rem;color:#394d6a;border-radius:7px 0 0 7px;background:#f9fbfe;border-right:1px solid var(--line)}
+.step button:last-child{border:0;border-radius:0 7px 7px 0;border-left:1px solid var(--line)}
+.step button:hover:not(:disabled){background:var(--tint)}
+.step input,.unitfield input{height:100%;border:0;outline:none;font-size:1.0625rem;padding:0 13px;font-weight:600}
+.step input{text-align:center;font-size:1.125rem}
+.unitfield span{padding-inline:8px 15px;color:var(--dim);font-size:.9375rem}
+.step:has(input:focus),.unitfield:focus-within,.pick select:focus{outline:none;border-color:#4481eb;box-shadow:0 0 0 3px #2571ff1c}
+.step:has(input[aria-invalid=true]),.unitfield:has(input[aria-invalid=true]){border-color:var(--red);box-shadow:0 0 0 2px #bb223311}
+.error{font-size:.875rem;color:var(--red);margin-top:6px}
+.result .line{gap:8px}
+.meta{color:var(--dim);gap:6px;font-size:.875rem;line-height:1.35}
+.meta .i{width:17px;height:17px}
+.breakdown{display:grid;grid-template-columns:minmax(0, .97fr) minmax(0,1.03fr);align-items:center;gap:clamp(16px,2vw,32px);flex:1;margin:17px 0 21px}
+.ring{position:relative;width:min(100%,204px);justify-self:center;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7.7}
+.core{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;line-height:1.1;gap:3px}
+.big{font-size:2.8125rem;letter-spacing:-.052em;font-weight:700;line-height:1.12;white-space:nowrap}
+.ring.zero circle:first-child{stroke:#dce5ef;stroke-dasharray:none}
+.ring.zero circle+circle{display:none}
+.compact{display:none}
+.core .unit{color:var(--dim);font-weight:550;font-size:1.1875rem}
+.stats{display:grid;gap:14px}
+.swatch-label{gap:8px;color:var(--dim);font-size:.9375rem;line-height:1.35}
+.swatch{width:10px;height:10px;border-radius:3px;flex:none;background:var(--blue)}
+.swatch.mint{background:var(--aqua)}
+.metric dd{margin-left:18px;margin-top:3px;font-size:1.375rem;font-weight:660;letter-spacing:-.025em;line-height:1.28;overflow-wrap:anywhere}
+.per{border-top:1px solid var(--line);padding-top:14px;color:var(--dim);display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;line-height:1.35;font-size:.9rem}
+.per dd{color:var(--ink);font-weight:650;font-size:1rem}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px 10px;flex:1}
+.empty .i{height:32px;width:32px;color:var(--soft);margin-bottom:3px}
+.empty p{max-width:40ch;color:var(--dim);font-size:.9375rem}
+.past{margin-top:22px}
+#historyHead{flex-wrap:wrap}
+.context{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.context .sub{margin:0;color:var(--dim);font-size:.875rem}
+.context .sub::before{content:"";border-left:1px solid var(--edge);margin-right:10px}
+.tabs{gap:3px;padding:3px;background:#f1f4f9;border-radius:9px;border:1px solid #e1e7ef}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:32px;border-radius:6px;padding:4px 12px;font-size:.875rem;color:#53657e;font-weight:550;border:1px solid transparent}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #263c5814;color:var(--blue2);border-color:#dce4f1;font-weight:620}
+.tabs .i{width:17px;height:17px}
+.chart-box{position:relative;margin-top:16px}
+.plot-key{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:.8125rem;color:var(--green);font-weight:600}
+.plot-key::before{content:"";width:22px;border-top:2px dashed #139989}
+#plot{width:100%;height:188px;display:block;overflow:visible}
+#plot text{font: .8125rem "Segoe UI", system-ui,sans-serif;fill:var(--dim)}
+#plot .mean-label{fill:var(--green);font-weight:600}
+#plot .hit{cursor:crosshair;outline:none}
+.hit:hover circle,.hit:focus circle,.hit.active circle{fill:#165fe3;stroke:white;stroke-width:2.5;filter:drop-shadow(0 0 3px #165fe34d)}
+.tip{position:absolute;pointer-events:none;inset-block-start:0;background:#142842;color:white;box-shadow:0 3px 12px #1229481f;border-radius:8px;line-height:1.6;font-size:.8125rem;padding:9px 13px;max-width:100%;width:max-content;z-index:1}
+.tip b{display:block;font-size:.875rem}
+.tip span{color:#e2ebfb}
+.table-wrap{margin-top:18px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.9375rem}
+th,td{padding:12px 14px;border-bottom:1px solid #e6ebf3}
+th{background:#f4f7fb;color:var(--dim);font-weight:600;font-size:.875rem}
+th:first-child,td:first-child{text-align:left}
+th:first-child{border-radius:6px 0 0 6px}
+th:last-child{border-radius:0 6px 6px 0}
+tbody tr:last-child td{border:0}
+.tag{display:inline-flex;font-size:.8125rem;font-weight:550;gap:6px;background:var(--tint);color:#1454b4;border-radius:6px;padding:3px 8px}
+.tag.sample{background:#eef2f7;color:#54657d}
+.table-tail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:12px;gap:6px;border-top:1px solid var(--line);font-size:.875rem;color:var(--dim)}
+.table-tail button{color:var(--blue2);min-height:40px}
+footer{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:20px 2px 8px;color:var(--dim);font-size:.875rem;flex-wrap:wrap}
+footer .tinybtn{min-height:30px;font-weight:500;font-size:.875rem;text-decoration:underline;text-decoration-color:#a6b2c5;text-underline-offset:3px}
+.note{margin-bottom:18px;padding:12px 16px;background:#fff7df;color:#7f4a05;border-radius:9px;border:1px solid #f2ddb1;font-size:.9375rem}
+.note.success{background:#e7faf4;border-color:#b5e7dc;color:#09695c}
+#journal .empty{min-height:255px}
+#journal .empty .btn{margin-top:12px}
+.entry{gap:20px;padding:17px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border:0}
+.entry .which{flex:1.3;min-width:0}
+.entry .measure{flex:1;min-width:0}
+.entry .meta{font-size:.875rem;margin-bottom:3px}
+.entry strong{font-size:1rem;font-weight:640;display:block;overflow-wrap:anywhere}
+.entry .pack{gap:8px}
+.iconbtn{width:38px;height:38px;flex:none;display:grid;place-items:center;color:var(--dim);border-radius:8px}
+.iconbtn:hover{background:#f0f5fe}
+.delete:hover:not(:disabled){color:var(--red);background:#fff0f0}
+dialog{padding:0;margin:auto;width:min(480px,calc(100% - 28px));border-radius:16px;border:0;box-shadow:0 22px 75px #102d5626;color:var(--ink);max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+dialog::backdrop{background:#0e213e6e;backdrop-filter:blur(2px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head{padding:17px 19px 15px 24px;border-bottom:1px solid var(--line)}
+.dialog-head h2{font-size:1.25rem}
+.dialog-body{padding:22px 24px 24px;overflow-wrap:anywhere}
+.dialog-body p{font-size:.9375rem;line-height:1.55;color:var(--dim)}
+.dialog-body h3+ p,.dialog-body p+ p{margin-top:6px}
+.dialog-body h3:not(:first-child){margin-top:19px}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.actions .btn{min-height:44px}
+.danger,.danger:hover:not(:disabled){color:white;background:#b02937;border-color:#b02937}
+.danger:hover:not(:disabled){background:#8b1e2a}
+.insight{padding:14px 16px;border-radius:9px;background:var(--tint);color:#1c4487;font-size:.9375rem;line-height:1.55;margin:14px 0}
+.insight b,.insight strong{display:block;font-weight:650}
+.math{margin:16px 0}
+.math > div{display:grid;gap:3px;margin-top:14px}
+.math dt{font-weight:620;font-size:.9375rem}
+.math dd{font-size:.923rem;line-height:1.55;color:var(--dim)}
+.math dd b{color:#1856b7;font-weight:620;display:block}
+.rows{margin:12px 0 18px}
+.rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #e6ebf3}
+.rows dt{font-size:.9375rem;color:var(--dim)}
+.rows dd{text-align:right;font-weight:620}
+#actualForm .fields{gap:15px;margin:18px 0}
+#actualForm .actions .primary{flex:1}
+#compareSummary{line-height:1.4;font-size:1.0625rem;font-weight:630}
+.source{overflow-wrap:anywhere;font-size:.8125rem;color:var(--dim);padding-top:6px}
+#details .line{flex-wrap:wrap}
+noscript{display:block;padding:20px;color:var(--red)}
+@media(max-width:1000px){
+ .wrap{width:calc(100% - 44px)}
+ .bar{gap:28px}.bar-end{gap:13px}nav{gap:15px}
+ .card{padding:22px}.cards{gap:16px;grid-template-columns:.92fr 1.08fr}.past{margin-top:16px}
+ .choices{gap:7px}.choice span{gap:6px;font-size:.9rem}
+ .breakdown{gap:16px;grid-template-columns:.96fr 1.04fr}
+ .big{font-size:2.45rem}.entry{gap:14px}.entry .which{flex:1.2}
+}
+@media(max-width:870px){
+ .wrap{width:calc(100% - 32px)}
+ .bar{gap:18px;min-height:62px}.brand{font-size:1.25rem;gap:7px}.emblem{width:32px;height:32px}
+ .navbtn{font-size:.875rem;gap:6px}.divider{display:none}.bar-end{gap:10px}
+ .short{display:none}.card{padding:20px}
+ .cards{grid-template-columns:.89fr 1.11fr}
+ .breakdown{gap:14px}.big{font-size:2.125rem}
+ .choice span{flex-direction:column;height:64px;gap:3px}
+ .swatch-label{font-size:.875rem}.metric dd{font-size:1.1875rem}.per{font-size:.875rem}
+ .sub{max-width:53ch}.entry{display:grid;grid-template-columns:1.5fr 1fr 1fr auto}.entry>.diff{display:none}
+ .context{display:block}.context .sub{margin-top:4px}.context .sub::before{display:none}
+}
+@media(max-width:740px){
+ .wrap{max-width:580px}
+ .bar{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:13px}
+ nav{grid-column:1/-1;grid-row:2;gap:22px;margin-top:6px}
+ .navbtn{min-height:46px;padding:0 1px}
+ .bar-end{grid-row:1;grid-column:2}.bar-end .tinybtn{min-height:36px}
+ .cards{grid-template-columns:minmax(0,1fr);gap:14px}
+ main{padding-top:20px}.head{margin-bottom:16px;align-items:center}
+ h1{font-size:1.52rem}h2{font-size:1.1rem}
+ .head .sub{display:none}
+ #method{font-size:.875rem;padding:6px 10px;min-height:38px;box-shadow:none}
+ .formcard h2{position:absolute;width:1px;overflow:hidden;clip-path:inset(50%)}
+ .fields{margin:0;gap:14px}
+ .field-title{margin-bottom:6px}
+ .choice span{flex-direction:row;height:46px;gap:7px}
+ .step,.pick{height:46px}
+ .result .meta{font-size:.84375rem}
+ .breakdown{grid-template-columns:.96fr 1.04fr;gap:clamp(12px,4.5vw,22px);margin:14px 0 18px}
+ .ring{max-width:180px}.stats{gap:11px}.per{padding-top:11px}
+ #plot{height:180px}
+ .past{margin-top:14px}.tabs button{min-height:36px;padding-inline:9px}
+ .table-wrap table,.table-wrap tbody{display:block}
+ .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .table-wrap tr{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;gap:9px 6px;text-align:left;padding:14px 0;border-top:1px solid var(--line)}
+ .table-wrap td{padding:0;border:0;text-align:left;font-weight:600;font-size:.9375rem}
+ .table-wrap td:first-child{grid-column:1/3;font-weight:550}
+ .table-wrap td:last-child{grid-row:1;grid-column:3;text-align:right}
+ .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.8125rem;color:var(--dim);font-weight:400;margin-bottom:2px}
+ .table-wrap td:nth-child(4){text-align:right}
+ .entry{grid-template-columns:1fr 1fr 1fr;gap:12px 7px}
+ .entry>.diff{display:block}.entry .which{grid-column:1/3}.entry .pack{grid-column:3;grid-row:1;justify-content:flex-end}
+ .entry .btn{min-height:38px;padding:5px 8px;font-size:.875rem}
+ .entry .meta{font-size:.8125rem}.entry strong{font-size:.9375rem}
+ footer{gap:6px;padding-top:16px}.dialog-body{padding:18px}
+}
+@media(max-width:500px){
+ .wrap{width:calc(100% - 28px)}
+ .card{padding:17px 16px;border-radius:12px}
+ .bar-end{gap:7px}
+ .bar-end .tinybtn{width:36px;justify-content:center}
+ .bar-end .tinybtn span{display:none}
+ #method{gap:5px;padding:6px 9px;flex:none;font-size:.875rem}
+ #method .compact{display:inline}
+ #method .full{display:none}
+ #method .i{width:17px;height:17px}
+ .choice span{font-size:.875rem;gap:5px}.choice .i{width:18px;height:18px}
+ .big{font-size:clamp(1.8125rem,8.1vw,2.4rem)}.core .unit{font-size:1rem}
+ .stats{gap:10px}.per{gap:2px 5px;padding-top:9px}
+ .swatch-label{gap:6px}.swatch{width:9px;height:9px}
+ .metric dd{margin-left:15px;font-size:1.125rem;margin-top:2px}
+ .tabs button{font-size:0;gap:0;width:38px;padding:4px}.tabs .i{width:19px;height:19px}
+ #historyHead{gap:6px}.context .sub{font-size:.8125rem}
+ .result h2{font-size:1.04rem}
+ .line .meta{font-size:.8125rem}.btn.wide{font-size:.9375rem}
+ .actions .btn{padding:9px 12px}
+ .dialog-head{padding:14px 14px 12px 18px}
+ .dialog-head h2{font-size:1.125rem}
+ #journal{padding-top:8px;padding-bottom:8px}
+}
+@media(max-width:388px){
+ #title .full{display:none}#title .compact{display:inline}
+ .bar-end{gap:3px}.demo{font-size:.75rem;padding:4px 6px}
+}
+@media(max-width:370px){
+ h1{font-size:1.3rem}.card{padding:15px 12px}
+ .choices{gap:5px}.choice span{flex-direction:column;gap:2px;height:58px}
+ .breakdown{grid-template-columns:.88fr 1.12fr;gap:12px}
+ .big{font-size:1.56rem}.swatch-label{font-size:.82rem}.metric dd{font-size:1rem}
+ .line .meta .i{display:none}.tabs button{width:33px}.result h2{font-size:1rem}
+ .demo .i{display:none}.brand{font-size:1.15rem}
+ #backPlan{font-size:.875rem;padding:7px 10px}
+ .entry .measure strong{font-size:.875rem}.entry .pack{gap:1px}.entry .btn{font-size:.8125rem}
+}
+@media(forced-colors:active){.choice input:checked+span,.navbtn[aria-current=page],.tabs button[aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="plan" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="17" rx="3"/><rect x="8.5" y="2.5" width="7" height="4" rx="1.5" fill="white"/><path d="M8.5 11.5h7m-7 4.5h5"/></symbol>
+  <symbol id="past" viewBox="0 0 24 24"><path d="M3.8 8a9 9 0 1 1-.4 7M3 3.8V9h5.2M12 7.4v5l3.7 2.2"/></symbol>
+  <symbol id="lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6l-6.4 9.1q-1.8 3 2 3h12.8q3.8 0 2-3L14 9V3M7 14.3q2.5-1.2 5 0t5 0"/></symbol>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M3.7 9a8.8 8.8 0 1 1 .6 7.4M3.6 3.6V9H9"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8m-8 4h.2m3.7 0h.2m3.7 0h.2m-8 3.5h.2m3.7 0h.2m3.7 0h.2M8 18h.2m3.7 0h.2m3.7 0h.2"/></symbol>
+  <symbol id="rise" viewBox="0 0 24 24"><path d="M2 16h20M6 20h12M7 15a5 5 0 0 1 10 0M12 6V3m-6 5L4 6m14 2 2-2M2 12.3l1.8.6M22 12.3l-1.8.6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M2 12h2.5M12 22v-2.5M22 12h-2.5M4.9 4.9l1.8 1.8m12.4-1.8-1.8 1.8M4.9 19.1l1.8-1.8m12.4 1.8-1.8-1.8"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M10.5 2.9a9.2 9.2 0 1 0 10.7 11.4A8 8 0 0 1 10.5 2.9Z"/><path d="M17.6 3.6v4.2m-2.1-2.1h4.2"/></symbol>
+  <symbol id="dish" viewBox="0 0 24 24"><path d="M2.5 17h19M4 16a8 8 0 0 1 16 0M12 7.5V4.2m-1.7 0h3.4M5 20h14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m13.5 6.4 3.9-3.9a1.6 1.6 0 0 1 2.3 0l1.8 1.8a1.6 1.6 0 0 1 0 2.3L11 17l-5 1 1-5 6.5-6.6M15 5l4 4M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v17h18M6.5 14.5l4.2-5 4.2 2.6L21 5"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6V3h6v3M6 7l.8 12q.2 2 2.2 2h6q2 0 2.2-2L18 7m-8 3v7m4-7v7"/></symbol>
+</defs>
+</svg>
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#165fe3"/>
+    <g stroke="white" stroke-width="2.3" stroke-linecap="round" fill="none">
+      <path d="M8 20h24M10 20l1.2 7c.4 2.2 2.4 3.3 4.6 3.3h8.4c2.2 0 4.2-1.1 4.6-3.3l1.2-7M7 16.3l24.8-3.4M15.3 15.1c-.3-3.8 6.9-5 7.6-1"/>
+    </g>
+   </svg>
+   <span class="wordmark">Porsiyon<span class="byline">Kaan Erkantar</span></span>
+  </div>
+  <nav aria-label="Ana menü">
+   <button class="navbtn" id="navPlan" aria-current="page"><svg class="i" aria-hidden="true"><use href="#plan"/></svg>Planlama</button>
+   <button class="navbtn" id="navJournal"><svg class="i" aria-hidden="true"><use href="#past"/></svg>Servis kayıtları</button>
+  </nav>
+  <div class="pack bar-end">
+   <span class="demo"><svg class="i" aria-hidden="true"><use href="#lab"/></svg>Deneme modu</span>
+   <span class="divider"></span>
+   <button class="tinybtn" id="reset" aria-label="Örnek verileri sıfırla" title="Örnek verileri sıfırla"><svg class="i" aria-hidden="true"><use href="#reload"/></svg><span>Örneği sıfırla</span></button>
+  </div>
+ </div>
+</header>
+<noscript>Hesaplama ve kayıt için tarayıcınızda JavaScript açık olmalıdır.</noscript>
+<main class="wrap">
+ <div id="storageNote" class="note" role="status" hidden></div>
+ <div id="notice" class="note success" role="status" hidden></div>
+ <section id="planning" aria-labelledby="title">
+  <div class="line head">
+   <div><h1 id="title"><span class="full">Mutfak hazırlık planı</span><span class="compact">Hazırlık planı</span></h1><p class="sub">Öğünü, yemeği veya misafir sayısını değiştirdiğinizde miktarlar anında güncellenir.</p></div>
+   <button id="method" class="btn" title="Nasıl hesaplanır?" aria-label="Nasıl hesaplanır?"><svg class="i" aria-hidden="true"><use href="#calc"/></svg><span class="full">Nasıl hesaplanır?</span><span class="compact">Formül</span></button>
+  </div>
+  <div class="cards">
+   <section class="card formcard" aria-labelledby="serviceTitle">
+    <h2 id="serviceTitle">Servis bilgileri</h2>
+    <div class="fields">
+     <fieldset>
+      <legend class="field-title">Öğün</legend>
+      <div class="choices">
+       <label class="choice"><input type="radio" value="Kahvaltı" name="meal"><span><svg class="i" aria-hidden="true"><use href="#rise"/></svg>Kahvaltı</span></label>
+       <label class="choice"><input type="radio" value="Öğle" name="meal" checked><span><svg class="i" aria-hidden="true"><use href="#sun"/></svg>Öğle</span></label>
+       <label class="choice"><input type="radio" value="Akşam" name="meal"><span><svg class="i" aria-hidden="true"><use href="#moon"/></svg>Akşam</span></label>
+      </div>
+     </fieldset>
+     <div>
+      <label class="field-title" for="food">Yemek</label>
+      <div class="pick"><svg class="i" aria-hidden="true"><use href="#dish"/></svg><select id="food"></select><svg class="i down" aria-hidden="true"><use href="#down"/></svg></div>
+     </div>
+     <div>
+      <label class="field-title" for="guests">Misafir sayısı</label>
+      <div class="step">
+       <button id="decrease" aria-label="Bir misafir azalt"><svg class="i" aria-hidden="true"><use href="#minus"/></svg></button>
+       <input id="guests" type="text" inputmode="numeric" value="120" autocomplete="off" aria-describedby="guestError" enterkeyhint="done" required>
+       <button id="increase" aria-label="Bir misafir ekle"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></button>
+      </div>
+      <div class="error" id="guestError" role="alert" hidden></div>
+     </div>
+    </div>
+   </section>
+   <section class="card result" aria-labelledby="recommend">
+    <div class="line"><h2 id="recommend">Önerilen hazırlık miktarı</h2>
+     <span class="meta"><svg class="i" aria-hidden="true"><use href="#db"/></svg><span id="count"></span></span>
+    </div>
+    <div id="breakdown" class="breakdown">
+     <div class="ring" id="ringArea">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+       <circle cx="50" cy="50" r="45" pathLength="110" stroke="var(--blue)" stroke-dasharray="99.35 10.65" stroke-dashoffset="-.325"/>
+       <circle cx="50" cy="50" r="45" pathLength="110" stroke="var(--aqua)" stroke-dasharray="9.35 100.65" stroke-dashoffset="-100.325"/>
+      </svg>
+      <div class="core"><strong class="big" id="suggestion"></strong><span class="unit">kg</span></div>
+     </div>
+     <dl class="stats">
+      <div class="metric"><dt class="swatch-label"><span class="swatch"></span>Tahmini tüketim</dt><dd id="expected"></dd></div>
+      <div class="metric"><dt class="swatch-label"><span class="swatch mint"></span>Emniyet payı (%10)</dt><dd id="margin"></dd></div>
+      <div class="per"><dt>Kişi başı ortalama</dt><dd id="average"></dd></div>
+     </dl>
+    </div>
+    <div class="empty" id="noPrediction" hidden><svg class="i" aria-hidden="true"><use href="#calc"/></svg><h3 id="why"></h3><p id="reason"></p></div>
+    <div class="visually" id="spoken" aria-live="polite" aria-atomic="true"></div>
+    <button class="btn primary wide" id="actual"><svg class="i" aria-hidden="true"><use href="#edit"/></svg><span id="actionText">Gerçekleşen tüketimi gir</span></button>
+   </section>
+  </div>
+  <section class="card past" aria-labelledby="pastTitle">
+   <div class="line" id="historyHead">
+    <div class="context"><h2 id="pastTitle">Kişi başı tüketim</h2><span class="sub" id="pair"></span></div>
+    <div class="tabs" role="group" aria-label="Geçmiş kayıt görünümü">
+     <button id="viewChart" aria-pressed="true" aria-label="Grafik" title="Grafik"><svg class="i" aria-hidden="true"><use href="#chart"/></svg>Grafik</button>
+     <button id="viewTable" aria-pressed="false" aria-label="Tablo" title="Tablo"><svg class="i" aria-hidden="true"><use href="#table"/></svg>Tablo</button>
+    </div>
+   </div>
+   <div id="historyBlank" class="empty" hidden><h3>Henüz kayıt yok</h3><p>Bu öğün ve yemek için ilk tüketimi kaydettiğinizde burada görünür.</p></div>
+   <div id="chartBox" class="chart-box">
+    <svg id="plot" role="group" aria-label="Kayıtlara göre kişi başı tüketim, gram"></svg>
+    <div class="plot-key" id="narrowMean" hidden></div>
+    <div class="tip" id="tooltip" role="tooltip" hidden></div>
+   </div>
+   <div id="historyTable" class="table-wrap" hidden>
+    <table>
+     <caption class="visually" id="caption"></caption>
+     <thead><tr><th scope="col">Servis tarihi</th><th scope="col">Misafir</th><th scope="col">Tüketim</th><th scope="col">Kişi başı</th><th scope="col">Kaynak</th></tr></thead><tbody id="historyRows"></tbody>
+    </table>
+   </div>
+   <div class="table-tail" id="tail" hidden></div>
+  </section>
+ </section>
+ <section id="log" aria-labelledby="logTitle" hidden>
+  <div class="line head"><div><h1 id="logTitle">Servis kayıtları</h1><p class="sub">Girdiğiniz tüketimler, kayıt anındaki tahminle birlikte listelenir.</p></div><button class="btn" id="backPlan">Plana dön</button></div>
+  <div id="journal" class="card"></div>
+ </section>
+ <footer><span id="disclaimer">Kurmaca verilerle örnek hesaplama. Gerçek otel verisi veya eğitilmiş model içermez.</span><button class="tinybtn" id="about">Veri ve lisanslar</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="line dialog-head"><h2 id="dialogTitle"></h2><button class="iconbtn" id="close" aria-label="Kapat"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <div class="dialog-body" id="body"></div>
+</dialog>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const MIN=3, KEY='porsiyon.kurmaca.v1';
+const menu={
+  'Kahvaltı':{'Menemen':[115,130,110,100,125,120,115,140],'Çırpılmış yumurta':[92,98,102,76,84,90,81,95],'Beyaz peynir':[40,35,50,45,35,55,41,39],'Patates kızartması':[80,90,75,85,68,98,95,90],'Pişi':[70,90]},
+  'Öğle':{'Pirinç pilavı':[135,155,145,165,140,155,145,160],'Mercimek çorbası':[220,195,205,240,190,200,220,215],'Tavuk sote':[175,195,215,185,170,210,192,180],'Çoban salata':[90,97,83,104,98,95,89,93],'Sebze sote':[115,125],'Fırın makarna':[]},
+  'Akşam':{'Pirinç pilavı':[165,185,175,195,170,185,175,190],'Mercimek çorbası':[200,185,210,180,195,170,180,175],'Izgara köfte':[200,225,195,240,218,198,188,206],'Fırın makarna':[180,165,190,162,153,140,176,172],'Çoban salata':[100,86,115,110,95,104,90,110],'Sebze sote':[]}
+};
+const sizes=[100,140,120,100,140,120,140,140];
+function localDay(){
+  const now=new Date();
+  return new Date(now.getFullYear(),now.getMonth(),now.getDate(),12).getTime();
+}
+function examples(anchor){
+  const rows=[];
+  for(const [meal,foods] of Object.entries(menu)){
+    for(const [dish,portions] of Object.entries(foods)){
+      portions.forEach((grams,i)=>{
+        const date=new Date(anchor);
+        date.setDate(date.getDate()+i-portions.length);
+        rows.push({meal,dish,time:date.getTime(),people:sizes[i],grams:grams*sizes[i],sample:true});
+      });
+    }
+  }
+  return rows;
+}
+const num=(v,places=3)=>v.toLocaleString('tr-TR',{maximumFractionDigits:places});
+const kg=g=>g>0&&g<.5?'< 0,001 kg':num(g/1000)+' kg';
+const gr=g=>g>0&&g<.05?'< 0,1 g':num(g,1)+' g';
+const shortDate=(t,year=false)=>new Date(t).toLocaleDateString('tr-TR',{day:'2-digit',month:'short',...(year?{year:'numeric'}:{})});
+const stamp=t=>shortDate(t,true)+' · '+new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const icon=id=>'<svg class="i" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const mix=r=>r.meal+' · '+r.dish;
+function guestNumber(value){
+  const str=value.trim();
+  if(!str)return {error:'Misafir sayısını girin.'};
+  if(!/^\d+$/.test(str)||Number(str)<1||Number(str)>10000)
+    return {error:'1 ile 10.000 arasında bir tam sayı girin. Binlik ayırıcı kullanmayın.'};
+  return {value:Number(str)};
+}
+function consumption(value){
+  const str=value.trim();
+  if(!str)return {error:'Tüketilen toplam miktarı kilogram olarak girin.'};
+  if(!/^\d+(?:[.,]\d{1,3})?$/.test(str))
+    return {error:'Negatif olmayan bir sayı girin. En çok üç ondalık basamak kullanın (ör. 17,250).'};
+  const [whole,frac='']=str.split(/[,.]/);
+  const grams=Number(whole)*1000+Number(frac.padEnd(3,'0'));
+  if(grams>10000000)return {error:'Bu denemede en fazla 10.000 kg girebilirsiniz.'};
+  return {value:grams};
+}
+function prediction(rows,n){
+  const count=rows.length;
+  const {people,grams}=rows.reduce((a,r)=>({people:a.people+r.people,grams:a.grams+r.grams}),{people:0,grams:0});
+  const rate=count>=MIN && people>0?grams/people:null;
+  const base=rate===null||!Number.isInteger(n)||n<1||n>10000?null:grams*n/people;
+  return {count,people,grams,rate,base,extra:base===null?null:base/10,total:base===null?null:base*11/10};
+}
+function difference(actual,base){
+  if(base===null)return {short:'—',description:'Kayıt sırasında yeterli geçmiş yoktu. Bu servis için bir tahmin oluşturulmadı.'};
+  const delta=actual-base;
+  const sign=delta<0?'−':'+';
+  const percent=base===0?'':(Math.abs(delta)*100/base<.05?' (%0,05’ten az)':' (%'+num(Math.abs(delta)*100/base,1)+')');
+  if(Math.abs(delta)<1e-8)return {short:'0 kg',description:'Tüketim, ilk tahminle aynı.'};
+  const amount=kg(Math.abs(delta));
+  return {short:sign+amount,description:'Tüketim ilk tahminden '+amount+(delta<0?' az':' fazla')+percent+'.'};
+}
+// Başlangıç kayıtları hep aynıdır. Eklenen her serviste o anki tahmin ayrıca saklanır.
+const fresh=()=>({anchor:localDay(),entries:[]});
+const validTime=n=>Number.isSafeInteger(n)&&n>0&&n<8640000000000000;
+function validEntry(r){
+  return !!r && Object.hasOwn(menu,r.meal)&&Object.hasOwn(menu[r.meal],r.dish)&&
+    typeof r.meal==='string'&&typeof r.dish==='string'&&validTime(r.time)&&
+    [r.people,r.planned].every(n=>Number.isInteger(n)&&n>=1&&n<=10000)&&
+    Number.isInteger(r.grams)&&r.grams>=0&&r.grams<=10000000&&
+    Number.isSafeInteger(r.count)&&r.count>=0&&
+    (r.count<MIN?r.base===null:Number.isFinite(r.base)&&r.base>=0&&r.base<=1e11);
+}
+let temporary=false, badData=false;
+function warn(text){
+  $('storageNote').textContent=text;
+  $('storageNote').hidden=false;
+}
+function recover(){
+  let raw;
+  try{raw=localStorage.getItem(KEY)}
+  catch{
+    temporary=true;
+    warn('Tarayıcı kayda izin vermedi. Girişleriniz yalnızca bu sayfa açıkken korunur.');
+  }
+  if(raw!==null&&raw!==undefined){
+    try{
+      const saved=JSON.parse(raw);
+      if(validTime(saved.anchor)&&Array.isArray(saved.entries)&&saved.entries.every(validEntry))return saved;
+      throw Error('Geçersiz kayıt');
+    }catch{
+      badData=true;
+      warn('Önceki kayıtlar okunamadı. Örneklerle devam ediyorsunuz. Sıfırlayana kadar yeni girişler yalnızca bu sayfa açıkken korunur.');
+    }
+  }
+  return fresh();
+}
+let state=recover(), seed=examples(state.anchor), tableMode=false, shown=8, journalShown=10;
+function persist(reset=false){
+  if(badData&&!reset)return;
+  if(reset)badData=false;
+  try{
+    localStorage.setItem(KEY,JSON.stringify(state));
+    $('storageNote').hidden=true;
+    temporary=false;
+  }catch{
+    temporary=true;
+    warn('Tarayıcı veriyi saklayamadı. Değişiklikler yalnızca bu sayfada geçerli. Sayfayı yenilerseniz eski kayıtlar geri gelebilir.');
+  }
+}
+let chartRows=[],chartMean=null, current=null;
+const mealName=()=>document.querySelector('input[name="meal"]:checked').value;
+function fillFoods(preferred){
+  const foods=Object.keys(menu[mealName()]);
+  $('food').replaceChildren(...foods.map(food=>new Option(food,food)));
+  if(foods.includes(preferred))$('food').value=preferred;
+}
+function validation(field,err,msg){
+  $(field).setAttribute('aria-invalid',String(!!msg));
+  $(err).hidden=!msg;
+  $(err).textContent=msg||'';
+}
+function message(str=''){
+  $('notice').textContent=str;
+  $('notice').hidden=!str;
+}
+function fitTotal(){
+  const t=$('suggestion'),box=t.parentNode;
+  t.style.removeProperty('font-size');
+  if(!t.offsetWidth)return;
+  const available=box.clientWidth*.74;
+  if(t.offsetWidth>available)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*available/t.offsetWidth)+'px';
+}
+function calculate(refresh=true){
+  const meal=mealName(),dish=$('food').value, guests=guestNumber($('guests').value);
+  if(refresh)chartRows=seed.concat(state.entries).filter(r=>r.meal===meal&&r.dish===dish);
+  const p=prediction(chartRows,guests.value);
+  current={meal,dish,planned:guests.value,...p};
+  validation('guests','guestError',guests.error);
+  $('decrease').disabled=!!guests.error||guests.value===1;
+  $('increase').disabled=!!guests.error||guests.value===10000;
+  $('count').textContent=num(p.count)+' kayıt';
+  $('actual').disabled=!!guests.error;
+  $('actionText').textContent=p.count<MIN?'Tüketim kaydı ekle':'Gerçekleşen tüketimi gir';
+  $('breakdown').hidden=p.base===null;
+  $('noPrediction').hidden=p.base!==null;
+  if(p.base===null){
+    $('why').textContent=guests.error?'Misafir sayısı gerekli':'Tahmin için yeterli kayıt yok';
+    $('reason').textContent=guests.error?'Geçerli bir misafir sayısı girince hesaplama güncellenir.':
+      'Bu öğün ve yemek için en az '+MIN+' kayıt gerekir. '+(MIN-p.count)+' kayıt daha ekleyin veya başka bir yemek seçin.';
+    $('spoken').textContent=$('reason').textContent;
+  }else{
+    $('ringArea').className=p.total===0?'ring zero':'ring';
+    $('suggestion').textContent=p.total>0&&p.total<.5?'< 0,001':num(p.total/1000);
+    $('expected').textContent=kg(p.base);
+    $('margin').textContent='+ '+kg(p.extra);
+    $('average').textContent=gr(p.rate);
+    $('spoken').textContent=mix(current)+', '+num(guests.value)+' misafir için tahmini tüketim '+kg(p.base)+', %10 payla önerilen hazırlık '+kg(p.total)+'.';
+    fitTotal();
+  }
+  if(refresh){
+    chartMean=p.rate;
+    $('pair').textContent=mix(current);
+    $('caption').textContent=mix(current)+' için geçmiş tüketim kayıtları';
+    renderHistory();
+  }
+}
+function move(n){
+  if(current.planned===undefined)return;
+  $('guests').value=String(Math.max(1,Math.min(10000,current.planned+n)));
+  message();calculate(false);
+}
+$('decrease').onclick=()=>move(-1);
+$('increase').onclick=()=>move(1);
+$('guests').oninput=()=>{message();calculate(false)};
+$('guests').onkeydown=e=>{
+  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();move(e.key==='ArrowUp'?1:-1)}
+  if(e.key==='Enter'&&current.planned)$('guests').blur();
+};
+$('food').onchange=()=>{message();shown=8;calculate()};
+document.querySelectorAll('input[name=meal]').forEach(radio=>{
+  radio.onchange=()=>{message();shown=8;fillFoods($('food').value);calculate()};
+});
+function renderHistory(){
+  const n=chartRows.length;
+  $('historyBlank').hidden=!!n;
+  $('chartBox').hidden=!n||tableMode;
+  $('historyTable').hidden=!n||!tableMode;
+  $('viewChart').setAttribute('aria-pressed',String(!tableMode));
+  $('viewTable').setAttribute('aria-pressed',String(tableMode));
+  $('tooltip').hidden=true;
+  $('tail').hidden=true;
+  if(!n)return;
+  if(tableMode){
+    $('historyRows').innerHTML=chartRows.slice(-shown).reverse().map(r=>
+      '<tr><td>'+(r.sample?shortDate(r.time,true):stamp(r.time))+'</td><td data-label="Misafir">'+num(r.people)+'</td><td data-label="Tüketim">'+kg(r.grams)+'</td><td data-label="Kişi başı">'+gr(r.grams/r.people)+'</td><td><span class="tag '+(r.sample?'sample':'')+'">'+(r.sample?'Örnek':'Girişiniz')+'</span></td></tr>'
+    ).join('');
+    if(n>8){
+      $('tail').hidden=false;
+      $('tail').innerHTML='<span>'+n+' kaydın '+Math.min(n,shown)+' tanesi gösteriliyor.</span><button id="more">'+(shown<n?'Daha fazla göster':'İlk 8 kayda dön')+'</button>';
+      $('more').onclick=()=>{shown=shown<n?shown+12:8;renderHistory();$('more').focus({preventScroll:true})};
+    }
+  }else{
+    plot();
+    if(n>12){
+      $('tail').hidden=false;
+      $('tail').innerHTML='<span>Son 12 servis gösteriliyor. Ortalama tüm kayıtlara aittir.</span><button id="seeAll">Tüm kayıtları gör</button>';
+      $('seeAll').onclick=()=>$('viewTable').click();
+    }
+  }
+}
+$('viewTable').onclick=()=>{tableMode=true;shown=8;renderHistory()};
+$('viewChart').onclick=()=>{tableMode=false;renderHistory()};
+function plot(){
+  const el=$('plot'),w=el.clientWidth,h=el.clientHeight;
+  if(!w||!h||!chartRows.length)return;
+  $('tooltip').hidden=true;
+  const rows=chartRows.slice(-12),vals=rows.map(r=>r.grams/r.people),n=rows.length;
+  const limits=chartMean===null?vals:vals.concat(chartMean);
+  const lo=Math.min(...limits),hi=Math.max(...limits);
+  const range=Math.max(hi-lo,hi*.04,1);
+  const unit=10**Math.floor(Math.log10(range/3));
+  const step=[1,2,2.5,5,10].map(a=>a*unit).find(a=>a>=range/3)||10*unit;
+  let bottom=Math.max(0,Math.floor((lo-step*.2)/step)*step);
+  let top=Math.ceil((hi+step*.2)/step)*step;
+  if((top-bottom)/step<2)top=bottom+step*2;
+  const left=Math.max(54,num(top).length*8+26),base=h-30,roof=16;
+  const mean=chartMean===null?'':'Ort. '+gr(chartMean);
+  $('narrowMean').hidden=!mean||w>=520;
+  $('narrowMean').textContent=mean?'Ortalama '+gr(chartMean):'';
+  const chip=mean.length*7+19, end=w-(mean&&w>=520?chip+19:23);
+  const start=left+6;
+  const dx=(end-start)/Math.max(1,n-1);
+  const x=i=>n===1?(start+end)/2:start+i*dx,y=v=>roof+(top-v)*(base-roof)/(top-bottom);
+  const pts=vals.map((v,i)=>[x(i),y(v)]);
+  const line=pts.map(([a,b],i)=>(i?'L':'M')+a+' '+b).join(' ');
+  let out='<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2777f8" stop-opacity=".17"/><stop offset="1" stop-color="#2777f8" stop-opacity=".015"/></linearGradient></defs>';
+  for(let tick=0;tick<=Math.round((top-bottom)/step);tick++){
+    const g=bottom+tick*step,ty=y(g);
+    out+='<line x1="'+left+'" y1="'+ty+'" x2="'+(w-3)+'" y2="'+ty+'" stroke="#e3eaf2" stroke-dasharray="'+(tick?'4 4':'none')+'"/><text x="'+(left-12)+'" y="'+(ty+4)+'" text-anchor="end">'+num(g)+' g</text>';
+  }
+  if(n>1)out+='<path d="'+line+' L'+end+' '+base+' L'+start+' '+base+' Z" fill="url(#wash)"/>';
+  if(mean){
+    const yy=y(chartMean);
+    out+='<path d="M'+left+' '+yy+' H'+(w-3)+'" stroke="#139989" stroke-dasharray="5 5" stroke-width="1.5"/>';
+    if(w>=520)out+='<rect x="'+(w-chip-1)+'" y="'+(yy-12)+'" width="'+chip+'" height="24" rx="6" fill="#e4f8f3"/><text class="mean-label" x="'+(w-chip/2-1)+'" y="'+(yy+4.3)+'" text-anchor="middle">'+mean+'</text>';
+  }
+  if(n>1)out+='<path d="'+line+'" stroke="#165fe3" stroke-width="2.65" fill="none" stroke-linejoin="round"/>';
+  const maxLabels=Math.max(2,Math.floor((end-start)/61)+1);
+  const labels=new Set(Array.from({length:Math.min(n,maxLabels)},(_,i)=>Math.round(i*(n-1)/Math.max(1,Math.min(n,maxLabels)-1))));
+  const repeated=rows.some((r,i)=>i>0&&shortDate(r.time,true)===shortDate(rows[i-1].time,true));
+  rows.forEach((r,i)=>{
+    const [px,py]=pts[i],date=repeated?'#'+(chartRows.length-n+i+1):shortDate(r.time);
+    const text=(r.sample?'Örnek, '+shortDate(r.time,true):'Girişiniz, '+stamp(r.time))+', '+num(r.people)+' misafir, '+kg(r.grams)+', kişi başı '+gr(vals[i]);
+    if(labels.has(i))out+='<text x="'+px+'" y="'+(h-5)+'" text-anchor="middle">'+date+'</text>';
+    const target=n===1?60:Math.max(16,Math.min(80,dx));
+    out+='<g class="hit" role="img" tabindex="0" aria-label="'+text+'"><circle cx="'+px+'" cy="'+py+'" r="4.6" fill="white" stroke="#165fe3" stroke-width="2.4"/><rect x="'+(px-target/2)+'" y="0" width="'+target+'" height="'+(base+5)+'" fill="transparent"/></g>';
+  });
+  el.innerHTML=out;
+  const tip=$('tooltip');
+  el.querySelectorAll('.hit').forEach((e,i)=>{
+    const r=rows[i];
+    function show(){
+      tip.innerHTML='<b>'+(r.sample?shortDate(r.time,true):stamp(r.time))+' · '+gr(vals[i])+'/kişi</b><span>'+num(r.people)+' misafir · '+kg(r.grams)+' toplam</span>';
+      tip.hidden=false;
+      tip.style.left=Math.min(w-tip.offsetWidth,Math.max(0,x(i)-tip.offsetWidth/2))+'px';
+      tip.style.top=(y(vals[i])>tip.offsetHeight+16?y(vals[i])-tip.offsetHeight-12:y(vals[i])+13)+'px';
+    }
+    e.onpointerenter=e.onfocus=e.onclick=show;
+    e.onpointerleave=e.onblur=()=>tip.hidden=true;
+    e.onkeydown=event=>{if(event.key==='Escape')tip.hidden=true};
+  });
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hit'))$('tooltip').hidden=true});
+if('ResizeObserver' in window){
+  const obs=new ResizeObserver(()=>{fitTotal();plot()});
+  obs.observe($('plot')); obs.observe(document.querySelector('.ring'));
+}else{window.addEventListener('resize',()=>{fitTotal();plot()})}
+const modal=$('modal');
+function openPanel(title,html,focus){
+  $('dialogTitle').textContent=title;
+  $('body').innerHTML=html;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+  $('body').querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>modal.close());
+  $(focus||'close').focus({preventScroll:true});
+}
+$('close').onclick=()=>modal.close();
+const done='<div class="actions"><button data-dismiss class="btn primary">Tamam</button></div>';
+const cancel='<button type="button" data-dismiss class="btn" id="cancel">Vazgeç</button>';
+function method(){
+  const r=current;
+  const enough=r.rate!==null,valid=r.base!==null;
+  const formula=(title,desc,info)=>'<div><dt>'+title+'</dt><dd>'+desc+(info?'<b>'+info+'</b>':'')+'</dd></div>';
+  openPanel('Nasıl hesaplanır?',
+    '<h3>'+mix(r)+' · '+r.count+' kayıt</h3>'+
+    '<p>Yalnızca aynı öğün ve yemeğin kayıtları kullanılır. Her misafirin ortalamadaki ağırlığı eşittir.</p>'+
+    '<dl class="math">'+
+    formula('Kişi başı ortalama','Toplam tüketim ÷ toplam misafir sayısı',enough?kg(r.grams)+' ÷ '+num(r.people)+' kişi ≈ '+num(r.rate/1000,6)+' kg/kişi':'')+
+    formula('Tahmini tüketim','Kişi başı ortalama × planlanan misafir sayısı',valid?num(r.rate/1000,6)+' kg/kişi × '+num(r.planned)+' kişi ≈ '+kg(r.base):'')+
+    formula('Emniyet payı','Tahmini tüketim × 0,10',valid?kg(r.base)+' × 0,10 ≈ '+kg(r.extra):'')+
+    formula('Önerilen hazırlık miktarı','Tahmini tüketim + emniyet payı',valid?kg(r.base)+' + '+kg(r.extra)+' ≈ '+kg(r.total):'')+'</dl>'+
+    (valid?'':'<div class="insight">'+$('reason').textContent+'</div>')+
+    '<p>Bu denemede hesaplama için en az 3 kayıt gerekir. Gram cinsinden kaydedilen miktarlar hesap sırasında yuvarlanmaz. Ekranda kg değerleri en çok üç ondalık basamakla gösterilir.</p>'+
+    '<p>Yeni servisler sonraki tahminlere katılır. Karşılaştırmada kayıt öncesindeki tüketim tahmini esas alınır. %10 pay sabit bir varsayımdır.</p>'+done);
+}
+$('method').onclick=method;
+$('about').onclick=()=>openPanel('Veri ve lisanslar',
+  '<h3>Kurmaca servisler</h3><p>Başlangıçtaki miktarlar ve misafir sayıları bu örnek için oluşturuldu. Tarihler ilk açılış veya sıfırlama gününden geriye doğru yerleştirilir. Gerçek otel verisi kullanılmadı. Yalnızca deneme verisi girin.</p>'+
+  '<h3>Verilerin saklanması</h3><p>Bu dosya ağ isteği yapmaz. Tarayıcı izin verirse kayıtlar bu cihazda, aynı tarayıcıda saklanır. Dosya konumu değişirse veya tarayıcı verileri temizlenirse kayıtlar kaybolabilir. Birden fazla sekmeyi aynı anda kullanmayın.</p>'+
+  '<h3>Hesabın sınırları</h3><p>Bu basit ortalama hesabının doğruluğu, tasarrufu veya ticari değeri kanıtlanmadı. Eğitilmiş model kullanılmaz. Kayıt farkı israfı ölçmez.</p>'+
+  '<h3>Arayüz referansı</h3><p>Tabler canlı demosu ve kaynak deposu görsel referans olarak incelendi. Tabler, MIT lisanslıdır (© 2018–2026 The Tabler Authors).</p>'+
+  '<div class="source">https://tabler.io/admin-template/preview<br>https://github.com/tabler/tabler<br>https://github.com/tabler/tabler/blob/dev/LICENSE</div>'+
+  '<p style="margin-top:12px">HTML, CSS, JavaScript, çizimler ve örnekler bu dosya için hazırlandı. Sistem yazı tipleri kullanılır. Tabler kodu veya başka bir harici bileşen dağıtılmıyor. Wastewise kodu, modeli ve verisi kullanılmadı.</p>'+done);
+function addRecord(){
+  const plan={...current};
+  if(!plan.planned)return;
+  const note=plan.base===null?'Henüz tahmin yok. Bu kayıt bir sonraki hesaplamaya katılacak.':'İlk tahmin '+kg(plan.base)+' · Önerilen hazırlık '+kg(plan.total);
+  openPanel('Gerçekleşen tüketim',
+    '<h3>'+mix(plan)+'</h3><div class="insight"><b>'+num(plan.planned)+' misafir planlandı</b>'+note+'</div>'+
+    '<form id="actualForm" novalidate><div class="fields">'+
+    '<div><label for="arrived" class="field-title">Gelen misafir sayısı</label><div class="unitfield"><input id="arrived" aria-describedby="arrivedErr" inputmode="numeric" type="text" autocomplete="off" value="'+plan.planned+'" required><span>kişi</span></div><div class="error" id="arrivedErr" role="alert" hidden></div></div>'+
+    '<div><label for="consumed" class="field-title">Tüketilen toplam miktar</label><div class="unitfield"><input id="consumed" aria-describedby="consumeErr" inputmode="decimal" type="text" autocomplete="off" placeholder="Örn. 17,5" required><span>kg</span></div><div class="error" id="consumeErr" role="alert" hidden></div></div>'+
+    '</div><p>Yalnızca kurmaca değerler girin. Yeni kayıt sonraki tahminleri günceller.</p>'+
+    '<div class="actions">'+cancel+'<button class="btn primary" type="submit" id="save">'+(plan.base===null?'Kaydet':'Kaydet ve karşılaştır')+'</button></div></form>','consumed');
+  $('arrived').oninput=()=>validation('arrived','arrivedErr',guestNumber($('arrived').value).error);
+  $('consumed').oninput=()=>validation('consumed','consumeErr',consumption($('consumed').value).error);
+  let saved=false;
+  $('actualForm').onsubmit=e=>{
+    e.preventDefault();
+    if(saved)return;
+    const people=guestNumber($('arrived').value),grams=consumption($('consumed').value);
+    validation('arrived','arrivedErr',people.error);
+    validation('consumed','consumeErr',grams.error);
+    if(people.error||grams.error){$(people.error?'arrived':'consumed').focus();return}
+    const r={meal:plan.meal,dish:plan.dish,planned:plan.planned,count:plan.count,base:plan.base,people:people.value,grams:grams.value,time:Date.now()};
+    saved=true;state.entries.push(r);
+    persist();message();shown=8;calculate();
+    compare(r,true);
+  };
+}
+$('actual').onclick=addRecord;
+function compare(r,recent=false){
+  const d=difference(r.grams,r.base);
+  const row=(a,b)=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>';
+  openPanel(recent?'Servis kaydı eklendi':'Servis karşılaştırması',
+    '<h3>'+mix(r)+'</h3><p>'+stamp(r.time)+'</p>'+
+    '<div class="insight" id="compareSummary">'+d.description+'</div>'+
+    '<dl class="rows">'+row('Planlanan / gelen',num(r.planned)+' / '+num(r.people)+' kişi')+
+      row('İlk tahmin ('+r.count+' kayıt)',r.base===null?'—':kg(r.base))+
+      row('Önerilen hazırlık',r.base===null?'—':kg(r.base*11/10))+
+      row('Gerçekleşen tüketim',kg(r.grams))+
+      row('Gerçekleşen kişi başı',gr(r.grams/r.people))+
+      (r.base===null?'':row('Tüketim − ilk tahmin',d.short))+'</dl>'+
+    (r.people!==r.planned?'<p>Misafir sayısı değişti. Fark, başlangıçta planlanan '+num(r.planned)+' kişi için yapılan tahmine göredir.</p>':'')+
+    (recent?'<p>Plan artık bu kaydı da içeriyor. İlk tahmin servis kaydında korunur.</p>':'')+
+    ((temporary||badData)?'<p>Bu değişiklik yalnızca bu sayfa açıkken korunur.</p>':'')+
+    (recent?'<div class="actions"><button type="button" class="btn" id="goLog">Servis kayıtları</button><button class="btn primary" data-dismiss>Plana dön</button></div>':done));
+  if(recent)$('goLog').onclick=()=>{modal.close();navigate(true)};
+}
+function renderJournal(){
+  const rows=state.entries.slice().reverse().slice(0,journalShown);
+  const jour=$('journal');
+  if(!rows.length){
+    jour.innerHTML='<div class="empty">'+icon('past')+'<h2>Henüz servis girmediniz</h2><p>Planlama ekranında gerçekleşen tüketimi girin. Sonuçları burada karşılaştırabilirsiniz.</p><button class="btn primary" id="startPlan">Hazırlık planına dön</button></div>';
+    $('startPlan').onclick=()=>navigate(false);
+    return;
+  }
+  const part=(label,val,cls='measure')=>'<div class="'+cls+'"><span class="meta">'+label+'</span><strong>'+val+'</strong></div>';
+  jour.innerHTML=rows.map((r,i)=>
+    '<article class="entry">'+part(stamp(r.time),mix(r),'which')+
+    part('İlk tahmin',r.base===null?'—':kg(r.base))+part('Tüketim',kg(r.grams))+
+    part('Fark',difference(r.grams,r.base).short,'measure diff')+
+    '<div class="pack"><button class="btn" data-view="'+i+'">Ayrıntı</button><button class="iconbtn delete" aria-label="'+mix(r)+' kaydını sil" data-del="'+i+'">'+icon('bin')+'</button></div></article>'
+  ).join('')+(state.entries.length>journalShown?'<div class="table-tail"><button id="loadLog">Daha fazla göster</button></div>':'');
+  jour.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>compare(rows[+b.dataset.view]));
+  jour.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const r=rows[+b.dataset.del];
+    openPanel('Bu kayıt silinsin mi?',
+      '<h3>'+mix(r)+'</h3><p>'+stamp(r.time)+' · '+num(r.people)+' kişi · '+kg(r.grams)+'</p>'+
+      '<p>Bu tüketim sonraki hesaplardan çıkarılır. Diğer servislerin geçmiş tahminleri korunur.</p><div class="actions">'+cancel+'<button class="btn danger" id="remove">Kaydı sil</button></div>','cancel');
+    $('remove').onclick=()=>{
+      state.entries=state.entries.filter(item=>item!==r);
+      persist();modal.close();calculate();renderJournal();message('Seçilen servis kaydı silindi.');
+    };
+  });
+  if($('loadLog'))$('loadLog').onclick=()=>{journalShown+=10;renderJournal()};
+}
+function navigate(log){
+  message();$('planning').hidden=log;$('log').hidden=!log;
+  $(log?'navPlan':'navJournal').removeAttribute('aria-current');
+  $(log?'navJournal':'navPlan').setAttribute('aria-current','page');
+  if(log){journalShown=10;renderJournal()}else calculate();
+  window.scrollTo(0,0);
+}
+$('navPlan').onclick=$('backPlan').onclick=()=>navigate(false);
+$('navJournal').onclick=()=>navigate(true);
+$('reset').onclick=()=>{
+  openPanel('Örnek veriler sıfırlansın mı?',
+    '<p>'+(badData?'Okunamayan yerel veriler ve bu sayfadaki girişleriniz silinir. ':state.entries.length?'Eklediğiniz '+num(state.entries.length)+' servis kaydı ve karşılaştırması silinir. ':'')+'Başlangıçtaki kurmaca veriler, öğle servisi, pirinç pilavı ve 120 misafir geri yüklenir.</p>'+
+    '<div class="actions">'+cancel+'<button class="btn danger" id="confirmReset">Sıfırla</button></div>','cancel');
+  $('confirmReset').onclick=()=>{
+    state=fresh();seed=examples(state.anchor);persist(true);
+    document.querySelector('input[value="Öğle"]').checked=true;
+    fillFoods('Pirinç pilavı');$('guests').value='120';
+    tableMode=false;shown=8;journalShown=10;
+    modal.close();$('journal').replaceChildren();navigate(false);message('Başlangıçtaki örnek veriler geri yüklendi.');
+  };
+};
+fillFoods('Pirinç pilavı');
+calculate();
+})();
+</script>
+</body>
+</html>
